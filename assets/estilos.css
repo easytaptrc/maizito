@@ -42,6 +42,12 @@ a{color:inherit}
 .barra nav a:not(.boton):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .abre{display:none}
 
+.logo{margin-right:auto}
+.barra .ancho{gap:22px}
+.idioma{display:flex;border-radius:99px;box-shadow:inset 0 0 0 2px #fff;padding:4px}
+.idioma button{min-width:44px;height:36px;padding:0 8px;border:0;border-radius:99px;background:none;color:#fff;font:700 15px var(--texto);cursor:pointer;transition:background .2s,color .2s}
+.idioma button[aria-pressed=true]{background:#fff;color:#c00b18}
+
 /* Portada */
 .portada{position:relative;background:var(--rojo);color:#fff;overflow:hidden}
 .portada::before{content:"";position:absolute;inset:0;background:url(img/icono-blanco.svg) -90px 110%/560px no-repeat;opacity:.07}
@@ -159,6 +165,37 @@ footer nav a:hover{text-decoration:underline}
 footer p{font-size:15px;line-height:1.5}
 footer small{font-size:13px;color:#6b4a3c}
 
+/* Pantalla de carga */
+#carga{display:none}
+.carga{overflow:hidden}
+.carga #carga,.saliendo #carga{position:fixed;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:34px;background:var(--rojo);color:#fff}
+#carga svg{width:min(66vw,400px);overflow:visible}
+.mazorca path{stroke-dasharray:1;stroke-dashoffset:1;animation:traza .9s ease-out forwards}
+.mazorca g+g path{animation-delay:.2s}
+.palabra{animation:sube .6s .35s cubic-bezier(.2,.8,.2,1) both}
+.avance{width:min(46vw,220px);height:6px;border-radius:9px;background:#ffffff3d;overflow:hidden}
+.avance i{display:block;height:100%;border-radius:9px;background:var(--amarillo);transform:scaleX(var(--p,.06));transform-origin:0 50%;transition:transform .35s}
+.saliendo #carga{animation:telon .75s cubic-bezier(.7,0,.2,1) both;pointer-events:none}
+@keyframes traza{to{stroke-dashoffset:0}}
+@keyframes telon{30%{translate:0 0}to{translate:0 -100%}}
+
+/* Entradas: sitio.js pone data-a y agrega .ve cuando el elemento aparece en pantalla */
+[data-a]{opacity:0}
+[data-a].ve{opacity:1;animation:sube .8s var(--d,0s) cubic-bezier(.2,.8,.2,1) backwards}
+[data-a=izq].ve{animation-name:izq;animation-duration:1s}
+[data-a=der].ve{animation-name:der;animation-duration:1s}
+[data-a=crece].ve{animation-name:crece;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}
+[data-a=cuelga].ve{animation-name:cuelga;animation-duration:1s;animation-timing-function:cubic-bezier(.3,1.35,.5,1)}
+[data-a=barra].ve{animation-name:barra;animation-duration:.9s}
+.mascota[data-a].ve{animation:crece .9s var(--d,0s) cubic-bezier(.3,1.5,.5,1) backwards,baile 2.6s ease-in-out infinite}
+@keyframes sube{from{opacity:0;translate:0 38px}}
+@keyframes izq{from{opacity:0;translate:-90px 0}}
+@keyframes der{from{opacity:0;translate:90px 0}}
+@keyframes crece{from{opacity:0;scale:.72}}
+@keyframes cuelga{from{opacity:0;translate:0 -65%}}
+@keyframes barra{from{clip-path:inset(0 100% 0 0 round 99px)}to{clip-path:inset(0 0 0 0 round 99px)}}
+@media print{[data-a]{opacity:1}}
+
 @media(max-width:1000px){
   .barra nav{gap:20px}
   .portada .ancho{min-height:640px}
@@ -170,7 +207,7 @@ footer small{font-size:13px;color:#6b4a3c}
   #lista .ir{grid-column:3;grid-row:2;min-height:40px}
   #lista .quien,#lista .barra-h{grid-row:1/3}
 }
-@media(max-width:760px){
+@media(max-width:900px){
   .barra .ancho{min-height:72px}
   .logo img{width:142px;position:relative;z-index:2}
   .abre{display:grid;gap:8px;align-content:center;justify-items:end;width:48px;height:48px;padding:0;border:0;background:none;z-index:2;cursor:pointer}
@@ -180,6 +217,9 @@ footer small{font-size:13px;color:#6b4a3c}
   .barra nav{position:absolute;inset:0 0 auto;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--vino);padding:80px 24px 28px;font-size:20px;box-shadow:0 20px 40px #0005}
   .barra nav.visible{display:flex}
   .barra nav .boton{margin-top:14px;min-height:52px}
+  .idioma{z-index:2}
+}
+@media(max-width:760px){
   .portada .ancho{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding-top:92px}
   h1{font-size:clamp(54px,17.5vw,96px)}
   .portada .texto>p:not(.estado){margin:18px 0 22px}
@@ -210,4 +250,5 @@ footer small{font-size:13px;color:#6b4a3c}
   .contacto img{width:64px}
   .contacto .boton{flex:1 1 auto}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mascota{animation:none}.boton,.vaso{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mascota,.mazorca path,.palabra{animation:none}.mazorca path{stroke-dashoffset:0}.saliendo #carga{animation:apaga .3s both}.boton,.vaso{transition:none}}
+@keyframes apaga{to{opacity:0}}
